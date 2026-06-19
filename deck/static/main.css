@@ -1,0 +1,98 @@
+/*
+ * deck/static/main.css — the shared design system for decks.
+ * Import into any slide with:  <link rel="stylesheet" href="@/static/main.css">
+ *
+ * Everything is scoped under .deck-stage so a slide never leaks, and the
+ * tokens below are the "css variables" a deck author composes with.
+ */
+
+.deck-stage {
+  /* ---- design tokens ---- */
+  --ink: #181818;
+  --ink-2: #4a4a4a;
+  --ink-3: #8a8a8a;
+  --paper: #ffffff;
+  --paper-2: #f4f3f0;
+  --line: #e3e1dc;
+  --accent: #2f6f5e;        /* deck brand colour — change per client */
+  --accent-soft: #e6efeb;
+
+  --pad: 110px;             /* outer safe margin */
+  --unit: 8px;
+
+  --font-sans: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-serif: Georgia, 'Times New Roman', serif;
+
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.35;
+}
+
+/* ---- layout helpers ---- */
+.slide {
+  position: absolute; inset: 0;
+  padding: var(--pad);
+  display: flex; flex-direction: column;
+}
+.slide.center { justify-content: center; }
+.slide.pad-tight { padding: 72px 110px; }
+.row { display: flex; gap: 56px; }
+.col { display: flex; flex-direction: column; }
+.grow { flex: 1; }
+.spread { justify-content: space-between; }
+.middle { align-items: center; }
+
+/* ---- type scale ---- */
+.eyebrow {
+  font-size: 22px; letter-spacing: 4px; text-transform: uppercase;
+  color: var(--accent); font-weight: 700; margin: 0 0 28px;
+}
+.display { font-size: 104px; line-height: 1.02; font-weight: 800; letter-spacing: -2px; margin: 0; }
+.h1 { font-size: 72px; line-height: 1.05; font-weight: 800; letter-spacing: -1.5px; margin: 0 0 24px; }
+.h2 { font-size: 46px; line-height: 1.1; font-weight: 700; margin: 0 0 18px; }
+.lead { font-size: 34px; line-height: 1.4; color: var(--ink-2); margin: 0; font-weight: 400; }
+.body { font-size: 27px; line-height: 1.5; color: var(--ink-2); margin: 0 0 18px; }
+.kicker { font-size: 20px; color: var(--ink-3); letter-spacing: 1px; }
+.serif { font-family: var(--font-serif); }
+
+/* ---- components ---- */
+.rule { height: 2px; background: var(--line); border: 0; margin: 0; width: 100%; }
+.accent-bar { width: 96px; height: 8px; background: var(--accent); border-radius: 4px; }
+
+.chip {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 12px 22px; border-radius: 999px;
+  background: var(--accent-soft); color: var(--accent);
+  font-size: 22px; font-weight: 600;
+}
+
+.stat { display: flex; flex-direction: column; gap: 6px; }
+.stat .num { font-size: 84px; font-weight: 800; letter-spacing: -2px; line-height: 1; }
+.stat .lbl { font-size: 22px; color: var(--ink-3); }
+
+.card-box {
+  flex: 1; background: var(--paper-2); border: 1px solid var(--line);
+  border-radius: 18px; padding: 40px;
+}
+.card-box .num { font-size: 30px; color: var(--accent); font-weight: 800; margin-bottom: 14px; }
+.card-box .t { font-size: 30px; font-weight: 700; margin: 0 0 12px; }
+.card-box .d { font-size: 23px; color: var(--ink-2); margin: 0; line-height: 1.45; }
+
+.list { list-style: none; padding: 0; margin: 0; }
+.list li { display: flex; gap: 20px; align-items: flex-start; font-size: 28px; color: var(--ink-2); margin: 0 0 22px; }
+.list li::before {
+  content: ''; flex: 0 0 auto; width: 14px; height: 14px; margin-top: 12px;
+  background: var(--accent); border-radius: 4px;
+}
+
+.footer {
+  position: absolute; left: var(--pad); right: var(--pad); bottom: 56px;
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 19px; color: var(--ink-3);
+}
+
+/* a soft full-bleed background variant */
+.slide.inverse { background: var(--ink); color: var(--paper); }
+.slide.inverse .lead, .slide.inverse .body { color: rgba(255,255,255,0.78); }
+.slide.inverse .eyebrow { color: #8fd0bf; }

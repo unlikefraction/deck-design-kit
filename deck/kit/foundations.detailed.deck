@@ -1,0 +1,116 @@
+<slide>
+<html>
+<link rel="stylesheet" href="@/static/main.css">
+<div class="slide center">
+  <img src="@/assets/logo.svg" width="96" height="96" style="margin-bottom:40px" alt="logo">
+  <p class="eyebrow">Design Kit</p>
+  <h1 class="display">Foundations<br>for every deck.</h1>
+  <p class="lead" style="margin-top:28px;max-width:1100px">
+    This deck is the reference a designer leaves behind — the type scale, colour, and
+    layout primitives a non-designer (or an agent) copies to build a new deck.
+  </p>
+  <div class="footer"><span>deck-design-kit</span><span>01 — Foundations</span></div>
+</div>
+</html>
+<reasoning>
+The opening slide of the kit establishes what the kit IS: a learnable reference. It
+intentionally uses the largest type token (.display) and the logo so a learner sees the
+brand lockup and the safe-margin spacing in one glance. Center layout keeps it calm.
+</reasoning>
+</slide>
+
+<slide>
+<html>
+<link rel="stylesheet" href="@/static/main.css">
+<div class="slide">
+  <p class="eyebrow">Typography</p>
+  <h2 class="h2">A scale you don't have to think about.</h2>
+  <hr class="rule" style="margin:10px 0 48px">
+  <div class="row grow">
+    <div class="col grow" style="gap:30px">
+      <div><span class="kicker">.display</span><div class="display" style="font-size:80px">Aa</div></div>
+      <div><span class="kicker">.h1</span><div class="h1" style="margin:0">Headline</div></div>
+      <div><span class="kicker">.h2</span><div class="h2" style="margin:0">Section title</div></div>
+    </div>
+    <div class="col grow" style="gap:30px">
+      <div><span class="kicker">.lead</span><p class="lead">Lead paragraph for intros and summaries.</p></div>
+      <div><span class="kicker">.body</span><p class="body">Body copy for the bulk of explanatory text on a slide.</p></div>
+      <div><span class="kicker">.eyebrow</span><p class="eyebrow" style="margin:0">Eyebrow label</p></div>
+    </div>
+  </div>
+  <div class="footer"><span>deck-design-kit</span><span>02 — Typography</span></div>
+</div>
+</html>
+<reasoning>
+Shows every type token side by side with its class name as a kicker, so a learner can map
+"this size" to "this class". Two columns separate headline tokens from prose tokens. The
+class names are the actual API of static/main.css.
+</reasoning>
+</slide>
+
+<slide>
+<html>
+<link rel="stylesheet" href="@/static/main.css">
+<div class="slide">
+  <p class="eyebrow">Colour &amp; tokens</p>
+  <h2 class="h2">Five greys, one accent.</h2>
+  <hr class="rule" style="margin:10px 0 48px">
+  <div class="row">
+    <div class="stat"><div style="width:220px;height:140px;border-radius:14px;background:#181818"></div><span class="lbl">--ink #181818</span></div>
+    <div class="stat"><div style="width:220px;height:140px;border-radius:14px;background:#4a4a4a"></div><span class="lbl">--ink-2</span></div>
+    <div class="stat"><div style="width:220px;height:140px;border-radius:14px;background:#8a8a8a"></div><span class="lbl">--ink-3</span></div>
+    <div class="stat"><div style="width:220px;height:140px;border-radius:14px;background:#f4f3f0;border:1px solid #e3e1dc"></div><span class="lbl">--paper-2</span></div>
+    <div class="stat"><div style="width:220px;height:140px;border-radius:14px;background:#2f6f5e"></div><span class="lbl">--accent</span></div>
+  </div>
+  <p class="body" style="margin-top:46px;max-width:1200px">
+    Override <code>--accent</code> per client on the <code>.deck-stage</code> and the whole
+    deck re-tints. Everything else stays monochrome so content leads.
+  </p>
+  <div class="footer"><span>deck-design-kit</span><span>03 — Colour</span></div>
+</div>
+</html>
+<reasoning>
+Colour is taught as swatches mapped to token names. The closing note teaches the single
+most useful customization: change --accent to rebrand. Keeping greys neutral is the
+house rule, stated explicitly so learners don't reach for arbitrary colours.
+</reasoning>
+</slide>
+
+<slide>
+<html>
+<link rel="stylesheet" href="@/static/main.css">
+<div class="slide">
+  <p class="eyebrow">Layout — cards</p>
+  <h2 class="h2">Three-up content blocks.</h2>
+  <hr class="rule" style="margin:10px 0 48px">
+  <div class="row grow">
+    <div class="card-box"><div class="num">01</div><p class="t">Compose</p><p class="d">Stack <code>.slide</code> with rows and columns. No grid math required.</p></div>
+    <div class="card-box"><div class="num">02</div><p class="t">Reuse</p><p class="d">Pull a block from this kit, swap the words, keep the spacing.</p></div>
+    <div class="card-box"><div class="num">03</div><p class="t">Render</p><p class="d">What you see here is exactly what exports to PDF — pixel for pixel.</p></div>
+  </div>
+  <div class="footer"><span>deck-design-kit</span><span>04 — Layout</span></div>
+</div>
+</html>
+<reasoning>
+The card-box pattern is the most reused content layout, so it gets a dedicated slide that
+is itself made of three card-boxes — the example IS the template. The copy explains the
+copy-swap-render workflow this whole kit exists to teach.
+</reasoning>
+</slide>
+
+<slide>
+<html>
+<link rel="stylesheet" href="@/static/main.css">
+<div class="slide inverse center">
+  <p class="eyebrow">Closing</p>
+  <h1 class="display" style="max-width:1300px">Start from a slide that already works.</h1>
+  <p class="lead" style="margin-top:28px;max-width:1000px">Copy any slide in <code>kit/</code> into a new <code>.deck</code> and make it yours.</p>
+  <div class="footer"><span style="color:rgba(255,255,255,0.6)">deck-design-kit</span><span style="color:rgba(255,255,255,0.6)">05 — Go build</span></div>
+</div>
+</html>
+<reasoning>
+A closing inverse slide demonstrates the .inverse modifier (dark full-bleed) and leaves the
+learner with the one instruction that matters: copy a working slide. Ending on inverse also
+shows the kit covers both light and dark treatments.
+</reasoning>
+</slide>

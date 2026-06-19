@@ -1,0 +1,66 @@
+<slide>
+<html>
+<link rel="stylesheet" href="@/static/main.css">
+<div class="slide center" style="position:absolute;inset:0;color:#fff">
+  <img src="@/client1/assets/cover.svg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0" alt="">
+  <div style="position:relative;z-index:1">
+    <p class="eyebrow" style="color:#7fb4d8">Client 1 · Onboarding</p>
+    <h1 class="display">Welcome aboard.</h1>
+    <p class="lead" style="color:rgba(255,255,255,0.82);margin-top:28px;max-width:1000px">
+      Everything you need in your first 30 days — in one detailed deck you can read with or
+      without us in the room.
+    </p>
+  </div>
+</div>
+</html>
+<reasoning>
+A detailed deck must stand alone, so the title carries a full sentence of context (not just
+a label). It uses a client-local asset (@/client1/assets/cover.svg) as a full-bleed cover to
+prove cross-folder @/ imports, and overrides text to white for legibility on the dark cover.
+</reasoning>
+</slide>
+
+<slide>
+<html>
+<link rel="stylesheet" href="@/static/main.css">
+<div class="slide" style="--accent:#2f6fb0;--accent-soft:#e6f0fa">
+  <p class="eyebrow">Your first month</p>
+  <h2 class="h2">Three milestones, no guesswork.</h2>
+  <hr class="rule" style="margin:10px 0 48px">
+  <div class="row grow">
+    <div class="card-box"><div class="num">Week 1</div><p class="t">Get set up</p><p class="d">Accounts, access, and a guided tour of the workspace. You ship something small by Friday.</p></div>
+    <div class="card-box"><div class="num">Week 2–3</div><p class="t">Go deep</p><p class="d">Own a real workstream with a buddy on call. Weekly checkpoints keep you unblocked.</p></div>
+    <div class="card-box"><div class="num">Week 4</div><p class="t">Run solo</p><p class="d">Lead a piece end to end and present it back. We calibrate on what's next.</p></div>
+  </div>
+  <div class="footer"><span>Client 1 — Onboarding</span><span>2 / 3</span></div>
+</div>
+</html>
+<reasoning>
+Per-client rebrand shown inline: --accent is overridden to a blue on the .deck-stage child,
+re-tinting card numbers and accents without touching the kit. Because this is a "detailed"
+deck, each card holds enough prose to be understood unattended.
+</reasoning>
+</slide>
+
+<slide>
+<html>
+<link rel="stylesheet" href="@/static/main.css">
+<div class="slide" style="--accent:#2f6fb0">
+  <p class="eyebrow">What good looks like</p>
+  <h2 class="h2">By day 30 you will…</h2>
+  <hr class="rule" style="margin:10px 0 48px">
+  <ul class="list">
+    <li>Have shipped at least three changes to production.</li>
+    <li>Know who to ask for what — and they know you.</li>
+    <li>Own a workstream you can speak to with confidence.</li>
+    <li>Have given and received your first round of feedback.</li>
+  </ul>
+  <div class="footer"><span>Client 1 — Onboarding</span><span>3 / 3</span></div>
+</div>
+</html>
+<reasoning>
+A concrete success checklist closes the detailed deck so a reader leaving without a
+presenter still knows exactly what they're aiming at. The list pattern from the kit is reused
+verbatim — demonstrating the copy-swap workflow.
+</reasoning>
+</slide>

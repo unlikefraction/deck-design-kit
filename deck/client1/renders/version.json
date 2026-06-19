@@ -1,0 +1,33 @@
+{
+  "onboarding.detailed.deck": {
+    "current": 1,
+    "history": [
+      {
+        "version": 1,
+        "hash": "afe60ea7f300e3f1258d5250bd3a9d43da67aab9083222c94c76fc856daeb2a3",
+        "date": "2026-06-19T05:35:10.399Z",
+        "kind": "detailed",
+        "slides": 3,
+        "outputs": [
+          "client1-onboarding-v1-detailed.pdf"
+        ]
+      }
+    ]
+  },
+  "onboarding.speaker.deck": {
+    "current": 1,
+    "history": [
+      {
+        "version": 1,
+        "hash": "506be1efd79f4562c5dd7349a5053785291b1615f509323e13dcbb0a627ba8dc",
+        "date": "2026-06-19T05:35:14.510Z",
+        "kind": "speaker",
+        "slides": 2,
+        "outputs": [
+          "client1-onboarding-v1-speaker.pdf",
+          "client1-onboarding-v1-speaker-notes.pdf"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+<slide>
+<html>
+<link rel="stylesheet" href="@/static/main.css">
+<div class="slide center">
+  <p class="eyebrow" style="--accent:#2f6fb0;color:#2f6fb0">Day one</p>
+  <h1 class="display">Welcome aboard.</h1>
+</div>
+</html>
+<reasoning>
+The speaker variant of the onboarding title is stripped to two lines — the presenter says the
+welcome out loud, so the slide doesn't repeat it. Same headline as the detailed deck for
+continuity if both are shared.
+</reasoning>
+<speaker_notes background="#0f2a3f" text_color="#dceaf6">
+## Warm open (60 seconds)
+
+- Greet by name, thank them for joining.
+- One sentence on *why we're excited they're here*.
+- Set the frame: **"This is a map of your first 30 days. Nothing to memorize — you'll get the detailed deck after."**
+</speaker_notes>
+</slide>
+
+<slide>
+<html>
+<link rel="stylesheet" href="@/static/main.css">
+<div class="slide center">
+  <p class="eyebrow" style="--accent:#2f6fb0;color:#2f6fb0">The shape of month one</p>
+  <h1 class="h1" style="font-size:96px">Set up · Go deep · Run solo.</h1>
+</div>
+</html>
+<reasoning>
+One memorable three-beat line instead of the detailed deck's three cards. Speaker slides
+trade completeness for a phrase the room can hold — the detail lives in the notes and the
+detailed deck.
+</reasoning>
+<speaker_notes background="#0f2a3f" text_color="#dceaf6">
+## The three beats
+
+1. **Set up (week 1)** — accounts, access, a guided tour. *"You'll ship something small by Friday."*
+2. **Go deep (weeks 2–3)** — a real workstream, a buddy on call, weekly checkpoints.
+3. **Run solo (week 4)** — lead a piece end to end, present it back.
+
+Close: *"By day 30 you'll have shipped to prod three times. We'll hold you to it — gently."*
+</speaker_notes>
+</slide>

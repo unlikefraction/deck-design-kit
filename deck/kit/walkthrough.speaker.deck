@@ -1,0 +1,50 @@
+<slide>
+<html>
+<link rel="stylesheet" href="@/static/main.css">
+<div class="slide center">
+  <p class="eyebrow">Live walkthrough</p>
+  <h1 class="display">How a deck<br>comes together.</h1>
+</div>
+</html>
+<reasoning>
+A speaker deck is lighter on the slide and heavier in the notes. The title slide is almost
+bare on purpose — the speaker carries the context, the slide just anchors the room.
+</reasoning>
+<speaker_notes background="#10231d" text_color="#eafaf4">
+## Open with the why
+
+Welcome them. One line: *"Every slide you'll see is also a PDF — no second export step, no surprises."*
+
+- Pause. Let the title sit.
+- Tell them this exact deck is rendered by the tool they're about to use.
+</speaker_notes>
+</slide>
+
+<slide>
+<html>
+<link rel="stylesheet" href="@/static/main.css">
+<div class="slide">
+  <p class="eyebrow">The loop</p>
+  <h2 class="h2">Edit → see → render.</h2>
+  <hr class="rule" style="margin:10px 0 56px">
+  <ul class="list" style="font-size:34px">
+    <li>Write isolated HTML per slide.</li>
+    <li>Watch it update live in the 16:9 canvas.</li>
+    <li>Render to a versioned, hashed PDF.</li>
+  </ul>
+</div>
+</html>
+<reasoning>
+Three steps, three list items — the rhythm of the talk matches the rhythm of the slide.
+Bigger list type because a speaker slide is read from across a room, not studied up close.
+</reasoning>
+<speaker_notes background="#10231d" text_color="#eafaf4">
+## Walk the three steps slowly
+
+1. **Edit** — "isolated HTML means slide 4's CSS can never break slide 5."
+2. **See** — point at the live canvas; change a word on screen if you can.
+3. **Render** — "the hash means an unchanged deck never re-renders — version only bumps on real change."
+
+End with: *"That's the whole tool. Let's build one."*
+</speaker_notes>
+</slide>
