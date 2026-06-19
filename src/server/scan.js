@@ -43,34 +43,3 @@ export function scanFolder(relFolder) {
 
   return { folder: relFolder || '', exists: true, decks, folders, images, files };
 }
-
-// ---- view.json: persisted open-tab state for a folder ------------------
-
-function viewJsonPath(relFolder) {
-  return path.join(resolveInDeck(relFolder), 'view.json');
-}
-
-const DEFAULT_VIEW = { tabs: [], active: 'home' };
-
-export function readView(relFolder) {
-  const p = viewJsonPath(relFolder);
-  try {
-    const raw = JSON.parse(fs.readFileSync(p, 'utf8'));
-    return {
-      tabs: Array.isArray(raw.tabs) ? raw.tabs : [],
-      active: typeof raw.active === 'string' ? raw.active : 'home',
-    };
-  } catch {
-    return { ...DEFAULT_VIEW };
-  }
-}
-
-export function writeView(relFolder, view) {
-  const p = viewJsonPath(relFolder);
-  // Never persist the immutable home tab; it is implicit and always first.
-  const tabs = (view.tabs || []).filter((t) => t.id !== 'home');
-  const out = { tabs, active: view.active || 'home' };
-  fs.mkdirSync(path.dirname(p), { recursive: true });
-  fs.writeFileSync(p, JSON.stringify(out, null, 2) + '\n');
-  return out;
-}

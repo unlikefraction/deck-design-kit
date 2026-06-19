@@ -8,13 +8,6 @@ export const api = {
   config: () => j('/api/config'),
   tree: (path) => j(`/api/tree?path=${encodeURIComponent(path ?? '')}`),
   deck: (path) => j(`/api/deck?path=${encodeURIComponent(path)}`),
-  getView: (folder) => j(`/api/view?folder=${encodeURIComponent(folder ?? '')}`),
-  saveView: (folder, view) =>
-    j(`/api/view?folder=${encodeURIComponent(folder ?? '')}`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(view),
-    }),
 };
 
 // Subscribe to live-reload events pushed by the dev plugin.

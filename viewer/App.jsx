@@ -6,6 +6,26 @@ import Home from './components/Home.jsx';
 import DeckView from './components/DeckView.jsx';
 import AssetView from './components/AssetView.jsx';
 
+// Open tabs are session-only: kept in sessionStorage (per launched folder) so they
+// survive viewer reloads, and reset when the browser tab closes. Nothing is written
+// to disk — same model as the Home tree's expand state.
+const tabsKey = (folder) => `deckkit:tabs:${folder}`;
+const readTabs = (folder) => {
+  try {
+    const r = JSON.parse(sessionStorage.getItem(tabsKey(folder)) || 'null');
+    if (!r || !Array.isArray(r.tabs)) return { tabs: [], active: 'home' };
+    return { tabs: r.tabs, active: typeof r.active === 'string' ? r.active : 'home' };
+  } catch {
+    return { tabs: [], active: 'home' };
+  }
+};
+const writeTabs = (folder, v) => {
+  try {
+    const tabs = (v.tabs || []).filter((t) => t.id !== 'home'); // home is implicit
+    sessionStorage.setItem(tabsKey(folder), JSON.stringify({ tabs, active: v.active || 'home' }));
+  } catch {}
+};
+
 export default function App() {
   const [folder, setFolder] = useState(null);
   const [tabs, setTabs] = useState([]); // excludes the implicit home tab
@@ -13,25 +33,22 @@ export default function App() {
   const [reloadKey, setReloadKey] = useState(0);
   const ready = useRef(false);
 
-  // boot: load which folder we're viewing + persisted tab state
+  // boot: load which folder we're viewing + this session's open tabs
   useEffect(() => {
     (async () => {
       const cfg = await api.config();
+      const view = readTabs(cfg.folder);
+      setTabs(view.tabs);
+      setActive(view.active);
       setFolder(cfg.folder);
-      const view = await api.getView(cfg.folder);
-      setTabs(view.tabs || []);
-      setActive(view.active || 'home');
       ready.current = true;
     })();
   }, []);
 
-  // persist tab state (debounced) whenever it changes after boot
+  // persist tab state to the session whenever it changes after boot
   useEffect(() => {
     if (!ready.current || folder === null) return;
-    const t = setTimeout(() => {
-      api.saveView(folder, { tabs, active }).catch(() => {});
-    }, 250);
-    return () => clearTimeout(t);
+    writeTabs(folder, { tabs, active });
   }, [tabs, active, folder]);
 
   // live reload: any deck-root change re-pulls open views
@@ -42,21 +59,18 @@ export default function App() {
     setActive(tab.id);
   }, []);
 
-  const closeTab = useCallback(
-    (id) => {
-      setTabs((prev) => {
-        const idx = prev.findIndex((t) => t.id === id);
-        const next = prev.filter((t) => t.id !== id);
-        setActive((cur) => {
-          if (cur !== id) return cur;
-          const neighbor = next[idx] || next[idx - 1];
-          return neighbor ? neighbor.id : 'home';
-        });
-        return next;
+  const closeTab = useCallback((id) => {
+    setTabs((prev) => {
+      const idx = prev.findIndex((t) => t.id === id);
+      const next = prev.filter((t) => t.id !== id);
+      setActive((cur) => {
+        if (cur !== id) return cur;
+        const neighbor = next[idx] || next[idx - 1];
+        return neighbor ? neighbor.id : 'home';
       });
-    },
-    []
-  );
+      return next;
+    });
+  }, []);
 
   const reorder = useCallback((from, to) => {
     setTabs((prev) => {
@@ -79,13 +93,7 @@ export default function App() {
 
   return (
     <div className="app">
-      <Tabs
-        tabs={tabs}
-        active={active}
-        onSelect={setActive}
-        onClose={closeTab}
-        onReorder={reorder}
-      />
+      <Tabs tabs={tabs} active={active} onSelect={setActive} onClose={closeTab} onReorder={reorder} />
       <div className="body">
         {active === 'home' && <Home folder={folder} reloadKey={reloadKey} onOpen={openTab} />}
         {activeTab?.type === 'deck' && (

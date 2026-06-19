@@ -1,4 +1,5 @@
-# deck-design-kit
+# deck-design-kit by @unlikefraction
+(Base Repo: https://github.com/unlikefraction/deck-design-kit)
 
 A landscape (16:9) slide **realtime viewer** and **WYSIWYG PDF exporter**.
 
@@ -36,7 +37,6 @@ deck/
     onboarding.speaker.deck
     assets/      client-local assets
     renders/     exported PDFs + version.json (generated)
-    view.json    persisted open-tab state (generated)
 ```
 
 `@/` inside any slide resolves to the **deck root**, so a slide in `client1/` can
@@ -100,11 +100,11 @@ Required for *.speaker.deck. Markdown. What the presenter should say.
 
 - **Figma-style tabs** — flush, full-width, divider-separated, no rounded corners,
   showing each file's full name with a close button. The first tab is always **Home**
-  and can't be moved or closed. Open tabs and their order persist to `view.json`.
+  and can't be moved or closed. Open tabs and their order are kept for the session
+  (`sessionStorage`) — they survive viewer reloads and reset when the browser tab closes.
 - **Home** is a **folder tree**: expand folders, click a deck to open it, an image to
-  view it, a PDF to render it in-browser. (`view.json` is hidden.) Which folders are
-  expanded is remembered for the session (`sessionStorage`), so the tree stays put
-  across viewer reloads and resets when you close the browser tab.
+  view it, a PDF to render it in-browser. Which folders are expanded is likewise
+  remembered for the session, so the tree stays put across reloads.
 - **Deck view** is the 16:9 canvas scaled to fit any screen, with page nav (`← / →`
   arrow keys work) and a page counter. Speaker decks add a **speaker-notes toggle** in
   the toolbar — it swaps the slide for the speaker view in place (slide dimmed to 15%

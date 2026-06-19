@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { deckRoot, resolveInDeck } from '../shared/paths.js';
 import { parseDeck } from '../shared/parser.js';
-import { scanFolder, readView, writeView } from './scan.js';
+import { scanFolder } from './scan.js';
 
 const MIME = {
   '.css': 'text/css; charset=utf-8',
@@ -28,20 +28,6 @@ function send(res, status, body, type = 'application/json; charset=utf-8') {
   res.statusCode = status;
   res.setHeader('Content-Type', type);
   res.end(typeof body === 'string' || Buffer.isBuffer(body) ? body : JSON.stringify(body));
-}
-
-function readBody(req) {
-  return new Promise((resolve) => {
-    let data = '';
-    req.on('data', (c) => (data += c));
-    req.on('end', () => {
-      try {
-        resolve(data ? JSON.parse(data) : {});
-      } catch {
-        resolve({});
-      }
-    });
-  });
 }
 
 // `folder` is the deck-root-relative folder the viewer was launched against
@@ -82,14 +68,6 @@ export function deckPlugin({ folder = '' } = {}) {
             const abs = resolveInDeck(rel);
             const src = fs.readFileSync(abs, 'utf8');
             return send(res, 200, parseDeck(src, path.basename(abs)));
-          }
-          if (route === '/view') {
-            const f = u.searchParams.get('folder') ?? folder;
-            if (req.method === 'POST') {
-              const body = await readBody(req);
-              return send(res, 200, writeView(f, body));
-            }
-            return send(res, 200, readView(f));
           }
           return next();
         } catch (e) {
